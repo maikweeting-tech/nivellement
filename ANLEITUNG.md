@@ -58,11 +58,12 @@ Beim Import werden auch Komma-getrennte Dateien mit Dezimalpunkt sowie Spaltenna
 | `app.js` | Bedienung, Skizze, Abstecken, Üben, Speicher, Export |
 | `beispiele.js` | Testfälle A–C als Beispielprojekte |
 | `tests.html` | automatisches Prüfprotokoll (im Browser öffnen) |
+| `tests-node.js` | dieselben Prüfungen auf der Kommandozeile: `node tests-node.js` |
 | `manifest.json`, `sw.js`, `icon*.png/svg` | Installation als App und Offline-Betrieb |
 
 ## Prüfprotokoll (Soll/Ist)
 
-Automatisch mit `tests.html` geprüft: **46 von 46 Prüfungen bestanden.**
+Automatisch mit `tests.html` bzw. `node tests-node.js` geprüft: **46 von 46 Prüfungen bestanden.**
 
 ### Testfall A – Übung 1 (LfVT-Feldbuch, ohne Endhöhe)
 | Größe | Soll | Ist | |

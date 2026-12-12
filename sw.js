@@ -1,6 +1,6 @@
 /* Service Worker: macht die App offline nutzbar.
  * Strategie "Netz zuerst": online kommt immer die aktuelle Version, offline der zuletzt geladene Stand aus dem Cache. */
-var CACHE = 'nivellement-v2';
+var CACHE = 'nivellement-v3';
 var DATEIEN = ['./', './index.html', './core.js', './beispiele.js', './app.js', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './tests.html'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(DATEIEN); }).then(function () { return self.skipWaiting(); }));
