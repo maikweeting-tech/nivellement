@@ -337,7 +337,7 @@
         ex('r' + r.i + ':Hk', 'Höhe korrigiert – Punkt ' + nm(r.i),
           'H_korr = H_gem + ΣK (kumulierte Korrektion bis einschließlich Aufstellung I' + s.nr + ')',
           'H_korr = ' + fmtM(r.H) + ' m + (' + fmtMM(s.Kcum, true) + ' mm)', 'H_korr = ' + fmtM(r.Hk) + ' m ü. NHN',
-          r.typ === 'z' ? 'Zwischenpunkt: erhält die kumulierte Korrektur einschließlich seiner Aufstellung (Korrektur über den Rückblick der Aufstellung, wie im Lehrbuch).' : '');
+          r.typ === 'z' ? 'Zwischenpunkt: erhält die kumulierte Korrektur einschließlich seiner Aufstellung (Korrektur über den Rückblick der Aufstellung, wie im Lehrbuch). Annahme – manche Lehrbücher geben Zwischenpunkten nur die Korrektur bis zur vorigen Aufstellung; mit der Unterrichtsvorgabe abgleichen.' : '');
       }
     });
 

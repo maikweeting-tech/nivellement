@@ -196,7 +196,7 @@
     h += kv('größte Zielweite', st.maxZw !== null ? ZW(st.maxZw) + ' m' + (st.maxZwOrt ? ' (' + esc(st.maxZwOrt) + ')' : '') : '–', 'maxZw', st.maxZw !== null && st.maxZw > e.maxZw * 10 ? 'bad' : '');
     h += kv('ΔH_soll' + (R.schleife ? ' (Schleife)' : ''), A.dHsoll !== null ? M(A.dHsoll, true) + ' m' : '– (keine Sollhöhe)', 'dHsoll');
     h += kv(e.wKonv === 'b' ? 'W = Ist − Soll' : 'W = Soll − Ist', A.W !== null ? M(A.W, true) + ' m = ' + MM(A.W, true) + ' mm' : '–', 'W');
-    h += kv('f = ' + DZ(e.c, 1).replace(',0', '') + ' · √s', A.f !== null ? DZ(A.f, 1) + ' mm' : '–', 'f');
+    h += kv('f = ' + DZ(e.c, 1).replace(',0', '') + ' · √s (c: Unterrichtskonvention)', A.f !== null ? DZ(A.f, 1) + ' mm' : '–', 'f');
     h += kv('|W| ≤ f', A.fOk === null ? '–' : (A.fOk ? 'eingehalten ✓' : 'nicht eingehalten – Messung wiederholen'), 'fOk', A.fOk === null ? '' : (A.fOk ? 'good' : 'bad'));
     h += kv(e.wKonv === 'b' ? 'ΣK = −W' : 'ΣK = W', A.verteilt ? MM(A.sumK, true) + ' mm ' + (A.probeK ? '✓' : '✗') : 'keine Verteilung', 'sumK', A.verteilt ? (A.probeK ? 'good' : 'bad') : '');
     $('#aus').innerHTML = h;
@@ -465,7 +465,7 @@
       var val = u.loesung ? soll : (u.eing[key] || '');
       return '<input class="in ' + ok(key, check) + '" data-ue="' + key + '" value="' + esc(val) + '" inputmode="decimal" style="width:' + (w || 90) + 'px;text-align:right"' + (u.loesung ? ' readonly' : '') + '>';
     };
-    var h = '<p><b>H_A = ' + esc(p.HA) + ' m ü. NHN</b>' + (mitSoll ? ' &nbsp; <b>H_E,soll = ' + esc(p.HEsoll) + ' m</b> &nbsp; c = 15 mm/√km, W = Soll − Ist' : ' &nbsp; (ohne Sollhöhe: nur Höhen und Rechenprobe)') + '</p>';
+    var h = '<p><b>H_A = ' + esc(p.HA) + ' m ü. NHN</b>' + (mitSoll ? ' &nbsp; <b>H_E,soll = ' + esc(p.HEsoll) + ' m</b> &nbsp; c = ' + String((p.einst && p.einst.c) || C.DEFAULT_EINST.c).replace('.', ',') + ' mm/√km (Unterrichtskonvention, keine Norm), W = Soll − Ist' : ' &nbsp; (ohne Sollhöhe: nur Höhen und Rechenprobe)') + '</p>';
     h += '<div class="scrollx"><table class="std"><tr><th class="l">Punkt</th><th>Zielw. R</th><th>Zielw. V</th><th>R</th><th>Z</th><th>V</th><th>Höhe gemessen [m]</th>' + (mitSoll ? '<th>K [mm]</th><th>Höhe korrigiert [m]</th>' : '') + '<th class="l">Bemerkung</th></tr>';
     p.zeilen.forEach(function (z, i) {
       var r = res.rows[i];
@@ -529,7 +529,7 @@
       ['W', 'Widerspruch: a) RWTH-Vordruck W = Soll − Ist (ΣK = W), b) Infoblatt HSBK W = Ist − Soll (K mit umgekehrtem Vorzeichen)'],
       ['d', 'Lehrbuch: Widerspruch d = Soll − Ist'],
       ['f', 'zulässiger Widerspruch f = c · √s (f in mm, s in km)'],
-      ['c', 'Faktor in mm/√km, hier 15 (Unterrichtskonvention, keine Norm)'],
+      ['c', 'Faktor in mm/√km, voreingestellt ' + C.DEFAULT_EINST.c + ' (Unterrichtskonvention HSBK, keine Norm; in den Einstellungen änderbar)'],
       ['K', 'Korrektion (Verbesserung) je Aufstellung in mm'],
       ['s, s_i', 'Gesamtstrecke bzw. Strecke einer Aufstellung']]) +
     '<h3>Lehrbuchskizze</h3>' + tab([
@@ -637,7 +637,7 @@
     var h = '<div class="dk-titel"><h1>Nivellement – Feldbuch und Auswertung</h1><span>Blatt ' + f(k.blatt) + '</span></div>';
     h += '<div class="dk-kopf">' + KOPF.map(function (x) { return '<div><b>' + x[1] + '</b>' + f(k[x[0]]) + '</div>'; }).join('') +
       '<div><b>H_A [m ü. NHN]</b>' + M(res.HA) + '</div><div><b>H_E,soll [m ü. NHN]</b>' + (res.schleife ? M(res.HA) + ' (Schleife)' : (res.HEsoll !== null ? M(res.HEsoll) : '–')) + '</div>' +
-      '<div><b>Widerspruch</b>' + (e.wKonv === 'b' ? 'W = Ist − Soll (HSBK)' : 'W = Soll − Ist (RWTH)') + '</div><div><b>Grenzwert</b>f = ' + DZ(e.c, 1).replace(',0', '') + ' · √s [mm]</div></div>';
+      '<div><b>Widerspruch</b>' + (e.wKonv === 'b' ? 'W = Ist − Soll (HSBK)' : 'W = Soll − Ist (RWTH)') + '</div><div><b>Grenzwert</b>f = ' + DZ(e.c, 1).replace(',0', '') + ' · √s [mm] (c: Unterrichtskonvention, keine Norm)</div></div>';
     h += '<table class="dk"><thead><tr><th>Punkt</th><th>Zielweite R [m]</th><th>Zielweite V [m]</th><th>Rückblick R [m]</th><th>Zwischenblick Z [m]</th><th>Vorblick V [m]</th><th>Δh [m]</th><th>Korrektion K [mm]</th><th>Höhe gemessen [m]</th><th>Höhe korrigiert [m]</th><th>Bemerkung</th></tr></thead><tbody>';
     p.zeilen.forEach(function (z, i) {
       var r = res.rows[i];
